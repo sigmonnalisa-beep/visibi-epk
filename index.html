@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ViSiBì - Electronic Press Kit (EPK)</title>
+    <style>
+        :root {
+            --primary-color: #c0392b;
+            --secondary-color: #2c3e50;
+            --bg-color: #faf8f5;
+            --card-bg: #ffffff;
+            --text-color: #2c2520;
+            --text-muted: #6d5f52;
+            --border-color: #e6dfd5;
+            
+            --it-color: #2e7d32;
+            --en-color: #1565c0;
+            --fr-color: #c62828;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #ffffff;
+            border-bottom: 4px solid var(--primary-color);
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        header h1 {
+            font-family: 'Georgia', serif;
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin: 0;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        header p {
+            margin: 10px 0 0 0;
+            color: var(--text-muted);
+            font-style: italic;
+            font-size: 1.3rem;
+        }
+
+        .nav-tabs {
+            display: block;
+            text-align: center;
+            margin: 30px auto;
+            max-width: 800px;
+            padding: 0 10px;
+        }
+
+        .tab-btn {
+            background-color: #ffffff;
+            border: 2px solid var(--border-color);
+            color: var(--text-color);
+            padding: 12px 24px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 5px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .tab-btn.it-btn:hover, .tab-btn.it-active { background-color: var(--it-color); color: white; border-color: var(--it-color); }
+        .tab-btn.en-btn:hover, .tab-btn.en-active { background-color: var(--en-color); color: white; border-color: var(--en-color); }
+        .tab-btn.fr-btn:hover, .tab-btn.fr-active { background-color: var(--fr-color); color: white; border-color: var(--fr-color); }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto 60px auto;
+            padding: 0 20px;
+        }
+
+        .epk-section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            margin-bottom: 40px;
+        }
+
+        /* Gestione visibilità sezioni per la pagina web interattiva */
+        .epk-content {
+            display: block; /* Tutte visibili di base nel file statico, pronte all'uso */
+        }
+
+        .lang-header {
+            font-family: 'Georgia', serif;
+            font-size: 2rem;
+            color: #ffffff;
+            margin: -40px -40px 30px -40px;
+            padding: 20px 40px;
+            border-radius: 8px 8px 0 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .epk-section.it-section .lang-header { background-color: var(--it-color); }
+        .epk-section.en-section .lang-header { background-color: var(--en-color); }
+        .epk-section.fr-section .lang-header { background-color: var(--fr-color); }
+
+        .tagline {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--primary-color);
+            border-left: 4px solid var(--primary-color);
+            padding-left: 15px;
+            margin: 25px 0;
+            font-weight: 500;
+        }
+
+        h3 {
+            font-family: 'Georgia', serif;
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        ul {
+            padding-left: 20px;
+            margin-bottom: 25px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .grid-links {
+            display: block;
+            margin: 20px 0;
+        }
+
+        .link-card {
+            background-color: #fcfbf9;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            color: var(--text-color);
+            transition: all 0.2s ease;
+        }
+
+        .link-card:hover {
+            background-color: #fffbf5;
+            border-color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .link-card span.label {
+            font-weight: bold;
+            font-size: 1.05rem;
+        }
+
+        .link-card span.url {
+            color: var(--primary-color);
+            font-family: monospace;
+            font-size: 0.95rem;
+        }
+
+        .contact-list li {
+            list-style: none;
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 12px;
+        }
+
+        .contact-list li::before {
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        .c-rep::before { content: "👤"; }
+        .c-tel::before { content: "📞"; }
+        .c-eml::before { content: "✉️"; }
+        .c-fb::before { content: "🌐"; }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            border-top: 1px solid var(--border-color);
+            background-color: #ffffff;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 2.5rem; }
+            .epk-section { padding: 20px; }
+            .lang-header { margin: -20px -20px 20px -20px; padding: 15px 20px; font-size: 1.5rem; }
+            .link-card { flex-direction: column; align-items: flex-start; }
+            .link-card span.url { margin-top: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>ViSiBì</h1>
+        <p>Official Electronic Press Kit (EPK)</p>
+    </header>
+
+    <div class="nav-tabs">
+        <button class="tab-btn it-btn it-active" onclick="showLang('it')">Italiano</button>
+        <button class="tab-btn en-btn" onclick="showLang('en')">English</button>
+        <button class="tab-btn fr-btn" onclick="showLang('fr')">Français</button>
+    </div>
+
+    <div class="container">
+
+        <!-- EPK ITALIANO -->
+        <div id="epk-it" class="epk-section it-section epk-content">
+            <div class="lang-header">1. EPK - Lingua Italiana</div>
+            
+            <div class="tagline">"Energia, ritmo e contaminazione: il viaggio musicale dei ViSiBì."</div>
+            
+            <h3>Biografia</h3>
+            <p>Nati a La Spezia, i ViSiBì propongono un genere Folk Rock Gipsy Patchanka potente, originale e ad altissimo impatto festoso. Il cuore del sound della band unisce il calore e la tradizione della fisarmonica alle vibrazioni trascinanti di chitarre, basso e batteria, muovendosi con naturalezza tra sfumature rock, funky e blues.</p>
+            <p>Con una lunga esperienza live alle spalle e una forte presenza su piattaforme di musica indipendente come Jamendo, la band ha costruito negli anni un repertorio trascinante fatto per far saltare e ballare il pubblico. Dai palchi italiani fino alle rassegne e ai festival d'oltre confine, i ViSiBì portano in scena uno spettacolo compatto, generoso e ricco di groove.</p>
+            
+            <h3>Line-Up (Formazione)</h3>
+            <ul>
+                <li><strong>Riki D'Ambra</strong> – Voce e chitarra</li>
+                <li><strong>Diego Consiglio</strong> – Chitarra e cori</li>
+                <li><strong>Gianmaria Simon</strong> – Fisarmonica e cori</li>
+                <li><strong>Massimo Artino Innaria</strong> – Basso elettrico</li>
+                <li><strong>Alessandro Artino Innaria</strong> – Batteria</li>
+            </ul>
+            
+            <h3>Materiale Multimediale</h3>
+            <div class="grid-links">
+                <a class="link-card" href="https://youtu.be/qLSwr-VBVJ8?is=gJX4z1ZkLW8p_3LN" target="_blank">
+                    <span class="label">🎥 Video Live Ufficiale</span>
+                    <span class="url">Guarda su YouTube</span>
+                </a>
+                <a class="link-card" href="https://drive.google.com/file/d/1xHaE4nFzwZ8n1CpS2T8XNMFm98Mq8iZU/view?usp=drivesdk" target="_blank">
+                    <span class="label">🖼️ Band Promo GIF</span>
+                    <span class="url">Apri su Google Drive</span>
+                </a>
+            </div>
+            
+            <h3>Musica & Streaming</h3>
+            <div class="grid-links">
+                <a class="link-card" href="https://jamendo.com/album/91590" target="_blank">
+                    <span class="label">🎧 Album Digitale Completo</span>
+                    <span class="url">Ascolta e Scarica su Jamendo</span>
+                </a>
+            </div>
+            
+            <h3>Contatti Booking & Social</h3>
+            <ul class="contact-list">
+                <li class="c-rep"><strong>Referente Band:</strong> Riccardo D'Ambra</li>
+                <li class="c-tel"><strong>Telefono:</strong> +39 339333062</li>
+                <li class="c-eml"><strong>Email:</strong> versosud@gmail.com</li>
+                <li class="c-fb"><strong>Facebook:</strong> <a href="https://www.facebook.com/share/1M5aTyGd31/" target="_blank">Visita la pagina ufficiale</a></li>
+            </ul>
+        </div>
+
+        <!-- EPK INGLESE -->
+        <div id="epk-en" class="epk-section en-section epk-content" style="display:none;">
+            <div class="lang-header">2. EPK - English</div>
+            
+            <div class="tagline">"Energy, rhythm, and fusion: the musical journey of ViSiBì."</div>
+            
+            <h3>Biography</h3>
+            <p>Hailing from La Spezia, Italy, ViSiBì performs a powerful, original, and festive Folk Rock Gipsy Patchanka. The core of the band's sound blends the traditional warmth of the accordion with the energetic groove of guitars, bass, and drums, moving smoothly across rock, funky, and blues influences.</p>
+            <p>With an extensive live background and a strong presence on independent music platforms like Jamendo, the band has shaped an explosive repertoire crafted to make the crowd dance and jump. From Italian stages to international festivals, ViSiBì delivers a solid, high-energy, and deeply grooving show.</p>
+            
+            <h3>Line-Up</h3>
+            <ul>
+                <li><strong>Riki D'Ambra</strong> – Lead Vocals & Guitar</li>
+                <li><strong>Diego Consiglio</strong> – Guitar & Backing Vocals</li>
+                <li><strong>Gianmaria Simon</strong> – Accordion & Backing Vocals</li>
+                <li><strong>Massimo Artino Innaria</strong> – Electric Bass</li>
+                <li><strong>Alessandro Artino Innaria</strong> – Drums</li>
+            </ul>
+            
+            <h3>Multimedia</h3>
+            <div class="grid-links">
+                <a class="link-card" href="https://youtu.be/qLSwr-VBVJ8?is=gJX4z1ZkLW8p_3LN" target="_blank">
+                    <span class="label">🎥 Official Live Video</span>
+                    <span class="url">Watch on YouTube</span>
+                </a>
+                <a class="link-card" href="https://drive.google.com/file/d/1xHaE4nFzwZ8n1CpS2T8XNMFm98Mq8iZU/view?usp=drivesdk" target="_blank">
+                    <span class="label">🖼️ Band Promo GIF</span>
+                    <span class="url">Open on Google Drive</span>
+                </a>
+            </div>
+            
+            <h3>Music & Streaming</h3>
+            <div class="grid-links">
+                <a class="link-card" href="https://jamendo.com/album/91590" target="_blank">
+                    <span class="label">🎧 Full Digital Album</span>
+                    <span class="url">Listen & Download on Jamendo</span>
+                </a>
+            </div>
+            
+            <h3>Booking Contacts & Socials</h3>
+            <ul class="contact-list">
+                <li class="c-rep"><strong>Band Representative:</strong> Riccardo D'Ambra</li>
+                <li class="c-tel"><strong>Phone:</strong> +39 339333062</li>
+                <li class="c-eml"><strong>Email:</strong> versosud@gmail.com</li>
+                <li class="c-fb"><strong>Facebook:</strong> <a href="https://www.facebook.com/share/1M5aTyGd31/" target="_blank">Official Facebook Page</a></li>
+            </ul>
+        </div>
+
+        <!-- EPK FRANCESE -->
+        <div id="epk-fr" class="epk-section fr-section epk-content" style="display:none;">
+            <div class="lang-header">3. EPK - Français</div>
+            
+            <div class="tagline">"Énergie, rythme et fusion : le voyage musical de ViSiBì."</div>
+            
+            <h3>Biographie</h3>
+            <p>Originaire de La Spezia (Italie), ViSiBì propose un style Folk Rock Gipsy Patchanka puissant, original et ultra-festif. Le cœur du son du groupe mêle la chaleur traditionnelle de l'accordéon au groove entraînant des guitares, de la basse et de la batterie, naviguant avec fluidité entre sonorités rock, funky et blues.</p>
+            <p>Fort d'une solide expérience de la scène et d'une présence remarquée sur les plateformes indépendantes comme Jamendo, le groupe s'est forgé un répertoire explosif taillé pour faire danser le public. Des scènes italiennes aux festivals internationaux, ViSiBì offre un spectacle compact, généreux et riche en groove.</p>
+            
+            <h3>Membres du Groupe</h3>
+            <ul>
+                <li><strong>Riki D'Ambra</strong> – Chant & Guitare</li>
+                <li><strong>Diego Consiglio</strong> – Guitare & Chœurs</li>
+                <li><strong>Gianmaria Simon</strong> – Accordéon & Chœurs</li>
+                <li><strong>Massimo Artino Innaria</strong> – Basse Électrique</li>
+                <li><strong>Alessandro Artino Innaria</strong> – Batterie</li>
+            </ul>
+            
+            <h3>Médias</h3>
+            <div class="grid-links">
+                <a class="link-card" href="https://youtu.be/qLSwr-VBVJ8?is=gJX4z1ZkLW8p_3LN" target="_blank">
+                    <span class="label">🎥 Vidéo Live Officielle</span>
+                    <span class="url">Regarder sur YouTube</span>
+                </a>
+                <a class="link-card" href="https://drive.google.com/file/d/1xHaE4nFzwZ8n1CpS2T8XNMFm98Mq8iZU/view?usp=drivesdk" target="_blank">
+                    <span class="label">🖼️ GIF Promotionnel</span>
+                    <span class="url">Ouvrir sur Google Drive</span>
+                </a>
+            </div>
+            
+            <h3>Musique & Streaming</h3>
+            <div class="grid-links">
+                <a class="link-card" href="https://jamendo.com/album/91590" target="_blank">
+                    <span class="label">🎧 Album Numérique Complet</span>
+                    <span class="url">Écouter & Télécharger sur Jamendo</span>
+                </a>
+            </div>
+            
+            <h3>Contacts Booking & Réseaux</h3>
+            <ul class="contact-list">
+                <li class="c-rep"><strong>Représentant du Groupe:</strong> Riccardo D'Ambra</li>
+                <li class="c-tel"><strong>Tél:</strong> +39 339333062</li>
+                <li class="c-eml"><strong>Email:</strong> versosud@gmail.com</li>
+                <li class="c-fb"><strong>Facebook:</strong> <a href="https://www.facebook.com/share/1M5aTyGd31/" target="_blank">Page Facebook Officielle</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 ViSiBì. All rights reserved. Designed for Festival & Booking Programming.</p>
+    </footer>
+
+    <script>
+        function showLang(lang) {
+            // Nascondi tutti i contenuti
+            document.querySelectorAll('.epk-content').forEach(function(el) {
+                el.style.display = 'none';
+            });
+            // Rimuovi le classi attive dai bottoni
+            document.querySelectorAll('.tab-btn').forEach(function(btn) {
+                btn.classList.remove('it-active', 'en-active', 'fr-active');
+            });
+            
+            // Mostra la lingua selezionata e attiva il bottone corrispondente
+            if(lang === 'it') {
+                document.getElementById('epk-it').style.display = 'block';
+                document.querySelector('.it-btn').classList.add('it-active');
+            } else if(lang === 'en') {
+                document.getElementById('epk-en').style.display = 'block';
+                document.querySelector('.en-btn').classList.add('en-active');
+            } else if(lang === 'fr') {
+                document.getElementById('epk-fr').style.display = 'block';
+                document.querySelector('.fr-btn').classList.add('fr-active');
+            }
+        }
+    </script>
+</body>
+</html>
