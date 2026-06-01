@@ -98,9 +98,8 @@
             margin-bottom: 40px;
         }
 
-        /* Gestione visibilità sezioni per la pagina web interattiva */
         .epk-content {
-            display: block; /* Tutte visibili di base nel file statico, pronte all'uso */
+            display: block;
         }
 
         .lang-header {
@@ -277,7 +276,7 @@
             <h3>Contatti Booking & Social</h3>
             <ul class="contact-list">
                 <li class="c-rep"><strong>Referente Band:</strong> Riccardo D'Ambra</li>
-                <li class="c-tel"><strong>Telefono:</strong> +39 339333062</li>
+                <li class="c-tel"><strong>Telefono:</strong> +39 339 333 0162</li>
                 <li class="c-eml"><strong>Email:</strong> versosud@gmail.com</li>
                 <li class="c-fb"><strong>Facebook:</strong> <a href="https://www.facebook.com/share/1M5aTyGd31/" target="_blank">Visita la pagina ufficiale</a></li>
             </ul>
@@ -325,7 +324,7 @@
             <h3>Booking Contacts & Socials</h3>
             <ul class="contact-list">
                 <li class="c-rep"><strong>Band Representative:</strong> Riccardo D'Ambra</li>
-                <li class="c-tel"><strong>Phone:</strong> +39 339333062</li>
+                <li class="c-tel"><strong>Phone:</strong> +39 339 333 0162</li>
                 <li class="c-eml"><strong>Email:</strong> versosud@gmail.com</li>
                 <li class="c-fb"><strong>Facebook:</strong> <a href="https://www.facebook.com/share/1M5aTyGd31/" target="_blank">Official Facebook Page</a></li>
             </ul>
@@ -339,7 +338,7 @@
             
             <h3>Biographie</h3>
             <p>Originaire de La Spezia (Italie), ViSiBì propose un style Folk Rock Gipsy Patchanka puissant, original et ultra-festif. Le cœur du son du groupe mêle la chaleur traditionnelle de l'accordéon au groove entraînant des guitares, de la basse et de la batterie, naviguant avec fluidité entre sonorités rock, funky et blues.</p>
-            <p>Fort d'une solide expérience de la scène et d'une présence remarquée sur les plateformes indépendantes comme Jamendo, le groupe s'est forgé un répertoire explosif taillé pour faire danser le public. Des scènes italiennes aux festivals internationaux, ViSiBì offre un spectacle compact, généreux et riche en groove.</p>
+            <p>Fort d'une solide expérience de la scène et d'une présence remarquée sur les plateformes indépendantes comme Jamendo, le groupe s'est forgé un repertoire explosif taillé pour faire danser le public. Des scènes italiennes aux festivals internationaux, ViSiBì offre un spectacle compact, généreux et riche en groove.</p>
             
             <h3>Membres du Groupe</h3>
             <ul>
@@ -362,7 +361,7 @@
                 </a>
             </div>
             
-            <h3>Musique & Streaming</h3>
+            <h3>Musica & Streaming</h3>
             <div class="grid-links">
                 <a class="link-card" href="https://jamendo.com/album/91590" target="_blank">
                     <span class="label">🎧 Album Numérique Complet</span>
@@ -373,7 +372,7 @@
             <h3>Contacts Booking & Réseaux</h3>
             <ul class="contact-list">
                 <li class="c-rep"><strong>Représentant du Groupe:</strong> Riccardo D'Ambra</li>
-                <li class="c-tel"><strong>Tél:</strong> +39 339333062</li>
+                <li class="c-tel"><strong>Tél:</strong> +39 339 333 0162</li>
                 <li class="c-eml"><strong>Email:</strong> versosud@gmail.com</li>
                 <li class="c-fb"><strong>Facebook:</strong> <a href="https://www.facebook.com/share/1M5aTyGd31/" target="_blank">Page Facebook Officielle</a></li>
             </ul>
@@ -387,16 +386,13 @@
 
     <script>
         function showLang(lang) {
-            // Nascondi tutti i contenuti
             document.querySelectorAll('.epk-content').forEach(function(el) {
                 el.style.display = 'none';
             });
-            // Rimuovi le classi attive dai bottoni
             document.querySelectorAll('.tab-btn').forEach(function(btn) {
                 btn.classList.remove('it-active', 'en-active', 'fr-active');
             });
             
-            // Mostra la lingua selezionata e attiva il bottone corrispondente
             if(lang === 'it') {
                 document.getElementById('epk-it').style.display = 'block';
                 document.querySelector('.it-btn').classList.add('it-active');
