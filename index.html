@@ -7,8 +7,8 @@
     <style>
         :root {
             --primary-color: #d32f2f; /* Il rosso della stella del logo */
-            --secondary-color: #1a1a1a; /* Il nero/grigio scuro del font */
-            --bg-color: #f5f5f7; /* Sfondo chiaro e moderno */
+            --secondary-color: #1a1a1a; /* Il grigio scuro/nero principale */
+            --bg-color: #f5f5f7; /* Sfondo chiaro per i contenuti */
             --card-bg: #ffffff;
             --text-color: #333333;
             --text-muted: #666666;
@@ -29,11 +29,13 @@
             padding: 0;
         }
 
+        /* SFONDO SCURO PER L'HEADER: fa risaltare il logo con testo bianco */
         header {
-            background-color: #ffffff;
-            padding: 40px 20px;
+            background-color: var(--secondary-color);
+            padding: 45px 20px;
             text-align: center;
-            border-bottom: 1px solid var(--border-color);
+            border-bottom: 3px solid var(--primary-color);
+            color: #ffffff;
         }
 
         .logo-container {
@@ -49,16 +51,17 @@
         }
 
         header h2 {
-            font-size: 1.6rem;
-            color: var(--secondary-color);
-            margin: 10px 0 5px 0;
+            font-size: 1.5rem;
+            color: #ffffff;
+            margin: 15px 0 5px 0;
             font-weight: 700;
             letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
         header p {
             margin: 0;
-            color: var(--text-muted);
+            color: #b0b0b0;
             font-style: italic;
             font-size: 1.1rem;
         }
@@ -302,7 +305,7 @@
         }
 
         @media (max-width: 600px) {
-            header { padding: 30px 15px; }
+            header { padding: 35px 15px; }
             .logo-container { max-width: 180px; }
             .nav-tabs { flex-direction: column; gap: 10px; }
             .tab-btn { max-width: 100%; }
@@ -315,6 +318,7 @@
 
     <header>
         <div class="logo-container">
+            <!-- Il file logo_visibi.png deve essere nella stessa cartella dell'index.html -->
             <img src="logo_visibi.png" alt="ViSiBì Logo">
         </div>
         <h2>Electronic Press Kit (EPK)</h2>
@@ -329,6 +333,7 @@
 
     <div class="container">
 
+        <!-- EPK ITALIANO -->
         <div id="epk-it" class="epk-section it-section epk-content">
             <div class="lang-header">1. EPK - Lingua Italiana</div>
             
@@ -337,7 +342,7 @@
             <div class="main-info-grid">
                 <div class="bio-text">
                     <h3>Biografia</h3>
-                    <p>Nati a La Spezia, i ViSiBì propongono un genere Folk Rock Gipsy Patchanka potente, originale e ad altissimo impatto festoso. Il cuore del sound della band unisce il calore e la traditione della fisarmonica alle vibrazioni trascinanti di chitarre, basso e batteria, muovendosi con naturalezza tra sfumature rock, funky e blues.</p>
+                    <p>Nati a La Spezia, i ViSiBì propongono un genere Folk Rock Gipsy Patchanka potente, originale e ad altissimo impatto festoso. Il cuore del sound della band unisce il calore e la tradizione della fisarmonica alle vibrazioni trascinanti di chitarre, basso e batteria, muovendosi con naturalezza tra sfumature rock, funky e blues.</p>
                     <p>Con una lunga esperienza live alle spalle e una forte presenza su piattaforme di musica indipendente come Jamendo, la band ha costruito negli anni un repertorio trascinante fatto per far saltare e ballare il pubblico. Dai palchi italiani fino alle rassegne e ai festival d'oltre confine, i ViSiBì portano in scena uno spettacolo compatto, generoso e ricco di groove.</p>
                 </div>
                 
@@ -396,6 +401,7 @@
             </div>
         </div>
 
+        <!-- EPK INGLESE -->
         <div id="epk-en" class="epk-section en-section epk-content" style="display:none;">
             <div class="lang-header">2. EPK - English</div>
             
@@ -463,6 +469,7 @@
             </div>
         </div>
 
+        <!-- EPK FRANCESE -->
         <div id="epk-fr" class="epk-section fr-section epk-content" style="display:none;">
             <div class="lang-header">3. EPK - Français</div>
             
@@ -482,7 +489,7 @@
                         <li><strong>Diego Consiglio</strong><br><small>Guitare & Chœurs</small></li>
                         <li><strong>Gianmaria Simon</strong><br><small>Accordéon & Chœurs</small></li>
                         <li><strong>Massimo Artino Innaria</strong><br><small>Basse Électrique</small></li>
-                        <li><strong>Alessandro Artino Innaria</strong><br><small>Batteria</small></li>
+                        <li><strong>Alessandro Artino Innaria</strong><br><small>Batterie</small></li>
                     </ul>
                 </div>
             </div>
